@@ -12,6 +12,7 @@ PlasmoidItem {
     readonly property int maxPoints: 120
     readonly property int tickStep: 50
     readonly property bool transparent: plasmoid.configuration.transparentBackground
+    readonly property string textCol: plasmoid.configuration.textColor
     property var graphItem: null
     property real currentDraw: 0
     property real currentCap: 250
@@ -89,21 +90,21 @@ PlasmoidItem {
                 id: legendLabel
                 text: i18n("<font color='#4f5bff'>■</font> Power Draw: %1 W", root.currentDraw.toFixed(1))
                 textFormat: Text.RichText
-                color: root.transparent ? "#ffffff" : "#dddddd"
+                color: root.textCol
                 style: root.transparent ? Text.Raised : Text.Normal
                 styleColor: "#000000"
             }
             PlasmaComponents.Label {
                 text: i18n("<font color='#4caf50'>■</font> Power Cap: %1 W", root.currentCap.toFixed(0))
                 textFormat: Text.RichText
-                color: root.transparent ? "#ffffff" : "#dddddd"
+                color: root.textCol
                 style: root.transparent ? Text.Raised : Text.Normal
                 styleColor: "#000000"
             }
             PlasmaComponents.Label {
                 text: i18n("<font color='#9e9e9e'>■</font> Throttling: %1", root.currentThrottled ? i18n("SW_POWER_CAP") : i18n("None"))
                 textFormat: Text.RichText
-                color: root.transparent ? "#ffffff" : "#dddddd"
+                color: root.textCol
                 style: root.transparent ? Text.Raised : Text.Normal
                 styleColor: "#000000"
             }
@@ -128,7 +129,7 @@ PlasmoidItem {
                 ctx.reset();
                 ctx.font = "bold " + Math.round(legendLabel.font.pixelSize) + "px \"" + legendLabel.font.family + "\"";
                 ctx.textBaseline = "middle";
-                ctx.fillStyle = root.transparent ? "#ffffff" : "#dddddd";
+                ctx.fillStyle = root.textCol;
                 if (root.transparent) {
                     ctx.shadowColor = "#000000";
                     ctx.shadowBlur = 2;
