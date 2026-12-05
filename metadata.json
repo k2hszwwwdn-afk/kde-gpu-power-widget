@@ -1,0 +1,17 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "NeoMatrix789"
+            }
+        ],
+        "Description": "Live NVIDIA GPU power draw graph (via nvidia-smi)",
+        "Id": "com.neomatrix.gpupower",
+        "Name": "GPU Power Graph",
+        "Version": "1.0",
+        "License": "MIT",
+        "Category": "System Information"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
