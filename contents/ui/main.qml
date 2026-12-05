@@ -116,7 +116,7 @@ PlasmoidItem {
 
         Canvas {
             id: graph
-            readonly property real leftPad: 92
+            readonly property real leftPad: 84
             readonly property real topPad: 10
             readonly property real bottomPad: 24
             anchors.left: parent.left
@@ -150,7 +150,7 @@ PlasmoidItem {
                 const yAt = v => topPad + plotH - (v / top) * plotH;
 
                 // Horizontal W labels; gridlines only when not transparent
-                ctx.textAlign = "right";
+                ctx.textAlign = "left";
                 for (let v = 0; v <= top; v += root.tickStep) {
                     const y = yAt(v);
                     if (!root.transparent) {
@@ -161,7 +161,7 @@ PlasmoidItem {
                         ctx.lineTo(width, y);
                         ctx.stroke();
                     }
-                    ctx.fillText(v + "W", leftPad - 8, y);
+                    ctx.fillText(v + "W", 12, y);
                 }
 
                 if (data.length < 2)
@@ -202,7 +202,7 @@ PlasmoidItem {
                 const last = data.length - 1;
                 const mid = Math.floor(last / 2);
                 ctx.textAlign = "left";
-                ctx.fillText(root.timeLabel(data[0].t), leftPad, plotH + topPad + 6);
+                ctx.fillText(root.timeLabel(data[0].t), 12, plotH + topPad + 6);
                 ctx.textAlign = "center";
                 if (xAt(mid) - leftPad > 80)
                     ctx.fillText(root.timeLabel(data[mid].t), xAt(mid), plotH + topPad + 6);
